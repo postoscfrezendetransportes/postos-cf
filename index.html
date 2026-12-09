@@ -50,7 +50,8 @@ const MOB=()=>matchMedia('(max-width:760px)').matches;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('k').innerHTML=`<div><b>${C.items.length}</b>postos</div><div><b>${new Set(C.items.map(i=>i.c+i.u)).size}</b>cidades</div><div><b>${C.order.length}</b>estados</div>`;
 $('lg').innerHTML=Object.entries(C.rc).sort((a,b)=>b[1]-a[1]).map(([r,n])=>`<div class="lg"><i style="background:${C.COR[r]}"></i><b>${C.RN[r]}</b><em>${n}</em></div>`).join('');
-const po=i=>`<div class="po"><i style="background:${C.COR[i.r]}"></i><div class="pi"><b>${esc(i.n)}</b><small><u style="color:${C.COR[i.r]}">${C.RN[i.r]}</u>${i.e?' · '+esc(i.e):''}</small></div>${i.m?`<a class="mb" href="${i.m}" target="_blank" rel="noopener">📍 Maps</a>`:''}</div>`;
+const mu=i=>i.m||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([i.n,i.e,i.c+' - '+i.u,'Brasil'].filter(Boolean).join(', '));
+const po=i=>`<div class="po"><i style="background:${C.COR[i.r]}"></i><div class="pi"><b>${esc(i.n)}</b><small><u style="color:${C.COR[i.r]}">${C.RN[i.r]}</u>${i.e?' · '+esc(i.e):''}</small></div><a class="mb" href="${mu(i)}" target="_blank" rel="noopener">📍 Maps</a></div>`;
 const cnt=u=>C.items.filter(i=>i.u==u).length;
 function tabs(sel){$('tabs').innerHTML='<div class="tr">'+`<button class="${sel=='ALL'?'on':''}" onclick="show('ALL')">Todos</button>`+C.order.map(u=>`<button class="${sel==u?'on':''}" onclick="show('${u}')">${u}</button>`).join('')+'</div>'+(sel=='ALL'?'':`<button class="back" onclick="show('ALL')">⬅ VOLTAR · todos os estados</button>`);const on=$('tabs').querySelector('.tr .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
 function rcs(list){const m={};list.forEach(i=>m[i.r]=(m[i.r]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([r,n])=>`<span class="rc" style="background:${C.COR[r]}">${C.RN[r]} ${n}</span>`).join('')}
