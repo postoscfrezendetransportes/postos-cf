@@ -69,7 +69,7 @@ function inside(){return vb[0]>=rg[0]&&vb[1]>=rg[1]&&vb[0]+vb[2]<=rg[0]+rg[2]&&v
 function live(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!inside())commit();else ap()});clearTimeout(tm);tm=setTimeout(commit,220)}
 function ap(){const k=rg[2]/(Wc*(1+2*OV)),k2=vb[2]/Wc,s=k/k2;svg.style.transform=`translate(${(rg[0]-vb[0])/k2+OV*Wc}px,${(rg[1]-vb[1])/k2+OV*Wc*vb[3]/vb[2]}px) scale(${s})`}
 const cv=document.createElement('canvas').getContext('2d');
-function cities(){const o=svg.querySelector('#cz');if(o)o.remove();const zf=vb0[2]/vb[2];if(zf<1.5)return;const cap=Math.min(MOB()?150:300,Math.round(45*zf));const k=vb[2]/Wc,fs=11.5*k,ns='http://www.w3.org/2000/svg';cv.font='500 11.5px Inter,system-ui,sans-serif';
+function cities(){const o=svg.querySelector('#cz');if(o)o.remove();const zf=vb0[2]/vb[2];if(zf<1.5||MOB())return;const cap=Math.min(300,Math.round(45*zf));const k=vb[2]/Wc,fs=11.5*k,ns='http://www.w3.org/2000/svg';cv.font='500 11.5px Inter,system-ui,sans-serif';
  const bx=[];svg.querySelectorAll('text,.pin,rect').forEach(e=>{if(e.getAttribute('opacity')=='.16'||e.closest('#cz'))return;try{const b=e.getBBox();if(b.width<vb[2]*.6)bx.push([b.x-1,b.y-1,b.x+b.width+1,b.y+b.height+1])}catch(_){}});
  const hit=b=>bx.some(q=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3]));
  const g=document.createElementNS(ns,'g');g.id='cz';let n=0;
