@@ -17,16 +17,16 @@
 .back{margin-left:auto;background:#d9480f;color:#fff;border:0;border-radius:24px;padding:7px 16px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px #0003}
 @media(max-width:900px){.back{order:-1;width:100%;margin:0 0 4px}}
 .note{font-size:12.5px;color:#4a6573;padding:7px 4px 0}
-.pl{position:sticky;top:60px;max-height:calc(100vh - 72px);overflow-y:auto;padding:0 4px 8px 0;scrollbar-width:thin}.pl h2{margin:0 0 4px;font-size:21px;color:#053c62}.pl .sub{font-size:13px;color:#4a6573;margin-bottom:8px}
+.pl{position:sticky;top:60px;max-height:calc(100vh - 72px);overflow-y:auto;padding:0 4px 8px 0;scrollbar-width:thin}.pl h2{margin:0 0 3px;font-size:19px;color:#053c62}.pl .sub{font-size:13px;color:#4a6573;margin-bottom:8px}
 .cy{background:#fff;border:2px solid #d6e4ea;border-radius:10px;padding:8px 11px;margin-bottom:8px}.cy h3{margin:0 0 4px;font-size:15px}.cy h3 span{background:#053c62;color:#fff;border-radius:6px;padding:1px 8px}
-.cy{padding:0;overflow:hidden}.cy h3{margin:0;padding:7px 11px;background:#eef4f7;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d6e4ea}.cy h3 span{background:none;color:#053c62;padding:0;font-size:15px;font-weight:800}.cy h3 em{font-style:normal;font-size:12px;color:#5c7886;font-weight:700}
-.po{display:flex;gap:9px;align-items:center;padding:7px 11px;border-top:1px solid #edf2f5;font-size:14px}.cy .po:first-of-type{border-top:0}.po i{width:12px;height:12px;border-radius:50%;flex:none}
-.pi{flex:1;min-width:0}.pi b{display:block;font-size:14px;color:#16323f}.pi small{display:block;color:#5c7886;font-size:12px;line-height:1.3;margin-top:1px}.pi small u{text-decoration:none;font-weight:800}
-.mb{flex:none;background:#e6f2f8;color:#0a6fa5;border-radius:14px;padding:5px 11px;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.cy{padding:0;overflow:hidden}.cy h3{margin:0;padding:5px 10px;background:#eef4f7;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d6e4ea}.cy h3 span{background:none;color:#053c62;padding:0;font-size:13.5px;font-weight:800}.cy h3 em{font-style:normal;font-size:12px;color:#5c7886;font-weight:700}
+.po{display:flex;gap:8px;align-items:center;padding:5px 10px;border-top:1px solid #edf2f5;font-size:13px}.cy .po:first-of-type{border-top:0}.po i{width:12px;height:12px;border-radius:50%;flex:none}
+.pi{flex:1;min-width:0}.pi b{display:block;font-size:12.5px;color:#16323f}.pi small{display:block;color:#5c7886;font-size:11px;line-height:1.3;margin-top:1px}.pi small u{text-decoration:none;font-weight:800}
+.mb{flex:none;background:#e6f2f8;color:#0a6fa5;border-radius:13px;padding:4px 9px;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}
 .pop .po{padding-left:0;padding-right:0}
-.ug{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;align-items:stretch}.cl{column-width:330px;column-gap:12px}.cl .cy{break-inside:avoid;margin-bottom:12px}.ug .ud{margin:0}
-.ud{background:#fff;border:2px solid #d6e4ea;border-radius:10px;padding:9px 12px;margin-bottom:8px;cursor:pointer}.ud h3{margin:0;font-size:16px;color:#053c62;display:flex;justify-content:space-between}.ud .rcs{margin-top:5px}
-.rc{display:inline-block;color:#fff;font-size:12px;font-weight:700;border-radius:11px;padding:1px 8px;margin:2px 3px 0 0}
+.ug{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:7px;align-items:stretch}.cl{column-width:300px;column-gap:10px}.cl .cy{break-inside:avoid;margin-bottom:9px}.ug .ud{margin:0}
+.ud{background:#fff;border:2px solid #d6e4ea;border-radius:9px;padding:6px 10px;margin-bottom:6px;cursor:pointer}.ud h3{margin:0;font-size:14px;color:#053c62;display:flex;justify-content:space-between}.ud .rcs{margin-top:3px}
+.rc{display:inline-block;color:#fff;font-size:10.5px;font-weight:700;border-radius:10px;padding:0 7px;margin:2px 3px 0 0}
 .ft{padding:6px 22px 22px;font-size:12px;color:#5c7886}</style></head><body>
 <div class="hd"><div><h1>Postos conveniados – Troca de CF</h1><p>Escolha o estado e toque nos pontos do mapa para ver os postos</p></div><div class="k" id="k"></div></div>
 <div class="lgs" id="lg"></div><div class="tabs" id="tabs"></div>
@@ -39,7 +39,7 @@ $('k').innerHTML=`<div><b>${C.items.length}</b>postos</div><div><b>${new Set(C.i
 $('lg').innerHTML=Object.entries(C.rc).sort((a,b)=>b[1]-a[1]).map(([r,n])=>`<div class="lg"><i style="background:${C.COR[r]}"></i><b>${C.RN[r]}</b><em>${n}</em></div>`).join('');
 const po=i=>`<div class="po"><i style="background:${C.COR[i.r]}"></i><div class="pi"><b>${esc(i.n)}</b><small><u style="color:${C.COR[i.r]}">${C.RN[i.r]}</u>${i.e?' · '+esc(i.e):''}</small></div>${i.m?`<a class="mb" href="${i.m}" target="_blank" rel="noopener">📍 Maps</a>`:''}</div>`;
 const cnt=u=>C.items.filter(i=>i.u==u).length;
-function tabs(sel){$('tabs').innerHTML=`<button class="${sel=='ALL'?'on':''}" onclick="show('ALL')">Todos<small>${C.items.length}</small></button>`+C.order.map(u=>`<button class="${sel==u?'on':''}" onclick="show('${u}')">${u}<small>${cnt(u)}</small></button>`).join('')+(sel=='ALL'?'':`<button class="back" onclick="show('ALL')">⬅ VOLTAR · todos os estados</button>`)}
+function tabs(sel){$('tabs').innerHTML=`<button class="${sel=='ALL'?'on':''}" onclick="show('ALL')">Todos</button>`+C.order.map(u=>`<button class="${sel==u?'on':''}" onclick="show('${u}')">${u}</button>`).join('')+(sel=='ALL'?'':`<button class="back" onclick="show('ALL')">⬅ VOLTAR · todos os estados</button>`)}
 function rcs(list){const m={};list.forEach(i=>m[i.r]=(m[i.r]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([r,n])=>`<span class="rc" style="background:${C.COR[r]}">${C.RN[r]} ${n}</span>`).join('')}
 function show(u){tabs(u);$('map').innerHTML=V[u];initv();let h='';
  if(u=='ALL'){h='<h2>Brasil · todos os estados</h2><div class="sub">Toque em um estado para ver o detalhe.</div><div class="ug">'+C.order.map(s=>{const l=C.items.filter(i=>i.u==s);return `<div class="ud" onclick="show('${s}')"><h3><span>${s} · ${C.NOME[s]}</span><span>${l.length} posto${l.length>1?'s':''}</span></h3><div class="rcs">${rcs(l)}</div></div>`}).join('')+'</div>'}
