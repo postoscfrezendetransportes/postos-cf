@@ -201,7 +201,7 @@ function drawRoute(){if(!svg)return;svg.querySelectorAll('#rtg,#rtm').forEach(e=
  h+=[[RT.O,RT.pts[0]],[RT.pts[RT.pts.length-1],RT.D]].map(a=>ln(`M${X(a[0])},${Y(a[0])}L${X(a[1])},${Y(a[1])}`,'#0a6fa5',3,' stroke-dasharray="6 5"')).join('');
  g.innerHTML=h;const fp=svg.querySelector('.pin');if(fp)fp.parentNode.insertBefore(g,fp);else svg.appendChild(g);
  const m=document.createElementNS(ns,'g');m.id='rtm';m.setAttribute('pointer-events','none');
- m.innerHTML=[['A',RT.O,'#053c62'],['B',RT.D,'#0a6fa5']].map(([t,p,c])=>`<g class="rtm" data-x="${X(p)}" data-y="${Y(p)}"><circle cx="${X(p)}" cy="${Y(p)}" r="15" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${X(p)}" y="${(+Y(p)+5.5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${t}</text></g>`).join('');
+ m.innerHTML=[['A',RT.O,'#053c62'],['B',RT.D,'#0a6fa5']].map(([t,p,c])=>`<g class="rtm" data-x="${X(p)}" data-y="${Y(p)}"><path d="M${X(p)},${Y(p)}L${X(p)},${(+Y(p)-16).toFixed(1)}" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M${X(p)},${Y(p)}L${X(p)},${(+Y(p)-16).toFixed(1)}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${X(p)}" cy="${(+Y(p)-27).toFixed(1)}" r="13" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${X(p)}" y="${(+Y(p)-21.5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${t}</text></g>`).join('');
  svg.appendChild(m);pinScale()}
 function rtMsg(t,err){const m=$('rm');m.className='rm'+(err?' err':'');m.textContent=t||''}
 function resolveCity(txt,sel){if(sel)return sel;const t=txt.trim();if(!t)return null;const mm=t.match(/^(.*?)\s*[-,\/]\s*([A-Za-z]{2})$/),nm=nz(mm?mm[1]:t),uf=mm?mm[2].toUpperCase():null;
