@@ -204,14 +204,22 @@ function drawRoute(){if(!svg)return;svg.querySelectorAll('#rtg,#rtm').forEach(e=
 function rtMsg(t,err){const m=$('rm');m.className='rm'+(err?' err':'');m.textContent=t||''}
 function resolveCity(txt,sel){if(sel)return sel;const t=txt.trim();if(!t)return null;const mm=t.match(/^(.*?)\s*[-,\/]\s*([A-Za-z]{2})$/),nm=nz(mm?mm[1]:t),uf=mm?mm[2].toUpperCase():null;
  const l=RD.mu.filter(m=>m.k==nm&&(!uf||m.u==uf));return l.length==1?l[0]:(l.length?'amb':'none')}
+async function osrm(o,d){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+ const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${o.lo},${o.la};${d.lo},${d.la}?overview=full&geometries=geojson&steps=true`,{signal:c.signal});clearTimeout(t);
+ const j=await r.json();if(j.code!=='Ok'||!j.routes||!j.routes[0])return null;const R0=j.routes[0];
+ let q=[],last=null;for(const p of R0.geometry.coordinates){if(!last||Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1])>=.002){q.push(p);last=p}}const e=R0.geometry.coordinates.slice(-1)[0];if(last!==e)q.push(e);
+ const cum=[0];for(let i=1;i<q.length;i++)cum.push(cum[i-1]+hv(q[i-1],q[i]));const k=R0.distance/1000/(cum[cum.length-1]||1);for(let i=0;i<cum.length;i++)cum[i]*=k;
+ const ref=new Map();R0.legs.forEach(l=>l.steps.forEach(s=>{const x=(s.ref||'').split(';')[0].trim();if(x)ref.set(x,(ref.get(x)||0)+s.distance)}));
+ const vs=[...ref.entries()].filter(a=>a[1]>=15000).map(a=>a[0]);
+ return{pts:q,cum,km:R0.distance/1000,via:vs.length?vs.slice(0,6).join(', ')+(vs.length>6?'…':''):'—',warn:''}}catch(e){return null}}
 async function goRoute(){rtMsg('Calculando…');try{await loadRD()}catch(e){rtMsg('Não foi possível carregar os dados de rota. Verifique a conexão e tente de novo.',1);return}
  const o=resolveCity($('ro').value,RO),d=resolveCity($('rd').value,RDs);
  if(!o||!d){rtMsg('Informe a cidade de origem e a de destino.',1);return}
  for(const [x,n] of [[o,'origem'],[d,'destino']]){if(x=='amb'){rtMsg('Há várias cidades com esse nome na '+n+'. Escolha uma opção da lista (com o estado).',1);return}if(x=='none'){rtMsg('Não encontrei a cidade de '+n+'. Digite o nome e escolha uma opção da lista.',1);return}}
  if(o===d){rtMsg('Origem e destino são a mesma cidade.',1);return}
- await new Promise(r=>setTimeout(r,30));const r=calcRoute(o,d);if(r.err){rtMsg(r.err,1);return}
+ let r=await osrm(o,d);if(!r){await new Promise(r=>setTimeout(r,30));r=calcRoute(o,d);if(r.err){rtMsg(r.err,1);return}r.off=1;r.warn=(r.warn?r.warn+' · ':'')+'Rota aproximada (só rodovias federais) — serviço de mapas indisponível no momento'}
  const R=20,mt=matchSt(r.pts,r.cum,R);
- RT={o,d,R,pts:r.pts,cum:r.cum,km:r.km,via:r.via,warn:r.warn,set:mt.set,inf:mt.inf,O:[o.lo,o.la],D:[d.lo,d.la]};
+ RT={o,d,R,pts:r.pts,cum:r.cum,km:r.km,via:r.via,warn:r.warn,off:r.off,set:mt.set,inf:mt.inf,O:[o.lo,o.la],D:[d.lo,d.la]};
  const u=pickView(r.pts.concat([RT.O,RT.D]));$('rcl').hidden=false;rtMsg('');
  if(cur!=u)show(u);setF();fitRoute(r.pts.concat([RT.O,RT.D]));document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})}
 function clearRoute(){RT=null;$('rcl').hidden=true;rtMsg('');setF()}
