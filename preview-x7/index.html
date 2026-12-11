@@ -266,28 +266,28 @@ function acBind(inp,box,set,after){let cand=[],hi=0;const rd=()=>{box.innerHTML=
 acBind($('ro'),$('aco'),m=>RO=m,()=>{$('rd').focus();$('rd').select()});acBind($('rd'),$('acd'),m=>RDs=m,()=>{if(RO)goRoute()});
 
 const GP='<rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 9h2.2a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V8.5L18.5 5.5" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.5" y="5.5" width="5" height="5" rx="1" fill="#fff" stroke="none"/><rect x="2" y="20" width="14" height="2.2" rx="1"/>';
-function pumpJS(x,y,r,rc,n){const s=r*1.2/24,t=String(n),k=Math.max(1,r/17),w=k*Math.max(18,9+7.2*t.length),bx=x+r*.72,by=y-r*.72;
+function pumpJS(x,y,r,rc,n){const s=r*1.2/24,t=String(n),k=Math.max(1,r/20),w=k*Math.max(18,9+7.2*t.length),bx=x+r*.72,by=y-r*.72;
  return pieJS(x,y,r,rc)+`<circle cx="${x}" cy="${y}" r="${(r*.74).toFixed(1)}" fill="#fff"/><g transform="translate(${(x-12*s).toFixed(1)},${(y-12*s).toFixed(1)}) scale(${s.toFixed(3)})" fill="#053c62" stroke="#053c62">${GP}</g><rect x="${(bx-w/2).toFixed(1)}" y="${(by-9*k).toFixed(1)}" width="${w.toFixed(1)}" height="${18*k}" rx="${9*k}" fill="#053c62" stroke="#fff" stroke-width="2"/><text x="${bx.toFixed(1)}" y="${(by+4.6*k).toFixed(1)}" text-anchor="middle" font-size="${12.5*k}" font-weight="800" fill="#fff">${n}</text>`}
 function dkc(h){const v=parseInt(h.slice(1),16),l=.3*(v>>16)+.59*(v>>8&255)+.11*(v&255);return l>150?'#053c62':'#fff'}
 function frameState(u){const P=VP.ALL,l=C.items.filter(i=>i.u==u&&!i.w);if(!P||!l.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;l.forEach(i=>{const x=(i.ln-P.lon0)*P.ks,y=(P.lat1-i.la)*P.s;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
  const asp=vb0[2]/vb0[3],cx=(x0+x1)/2,cy=(y0+y1)/2;let w=Math.max((x1-x0)*1.3,(y1-y0)*1.3*asp,vb0[2]/14);w=Math.min(w,vb0[2]);vb=[cx-w/2,cy-w/asp/2,w,w/asp];clamp();window.ZF=vb.slice();commit()}
 function relax(a,gap,mx){for(let it=0;it<60;it++){let mv=0;for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const p=a[i],q=a[j];let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||.01;const m=p.r+q.r+gap;if(d<m){const f=(m-d)/2/d;const sx=dx*f,sy=dy*f;p.x-=sx;p.y-=sy;q.x+=sx;q.y+=sy;mv=1}}
  a.forEach(p=>{const ddx=p.x-p.x0,ddy=p.y-p.y0,dd=Math.hypot(ddx,ddy);if(dd>mx){p.x=p.x0+ddx/dd*mx;p.y=p.y0+ddy/dd*mx}});if(!mv)break}}
-function injectX7(sv,u){const P=VP.ALL;if(!P)return sv;const X=lo=>(lo-P.lon0)*P.ks,Y=la=>(P.lat1-la)*P.s,f1=n=>n.toFixed(1);let pins='',labs='';
+function injectX7(sv,u){const P=VP.ALL;if(!P)return sv;const X=lo=>(lo-P.lon0)*P.ks,Y=la=>(P.lat1-la)*P.s,f1=n=>n.toFixed(1);let pins='',labs='',lines='';const lead=(p,key)=>{if(Math.hypot(p.x-p.x0,p.y-p.y0)>p.r*.7)lines+=`<g data-lc="${esc(key)}" pointer-events="none"><line x1="${f1(p.x0)}" y1="${f1(p.y0)}" x2="${f1(p.x)}" y2="${f1(p.y)}" stroke="#053c62" stroke-width="2.2" stroke-linecap="round" opacity=".75"/><circle cx="${f1(p.x0)}" cy="${f1(p.y0)}" r="4.2" fill="#053c62" stroke="#fff" stroke-width="1.8"/></g>`};
  const lbl=(key,x,y,t,fs,anc)=>`<text data-lc="${esc(key)}" x="${f1(x)}" y="${f1(y)}" text-anchor="${anc||'middle'}" font-size="${fs}" font-weight="700" fill="#16323f" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round" pointer-events="none">${esc(t)}</text>`;
  const bub=(attrs,x,y,r,rc,n)=>`<g class="pin" ${attrs} data-x="${f1(x)}" data-y="${f1(y)}" data-rr="${f1(r)}" data-rc="${esc(JSON.stringify(rc))}" style="cursor:pointer"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+8)}" fill="transparent"/>${pumpJS(+f1(x),+f1(y),+f1(r),rc,n)}</g>`;
  if(u=='ALL'){const g={};C.items.forEach(i=>{(g[i.u]=g[i.u]||[]).push(i)});
-  const st=Object.keys(g).map(k=>{const l=g[k].filter(i=>!i.w),n=g[k].length,rc={};g[k].forEach(i=>rc[i.r]=(rc[i.r]||0)+1);const x=X(l.reduce((a,i)=>a+i.ln,0)/l.length),y=Y(l.reduce((a,i)=>a+i.la,0)/l.length);return{u:k,n,x,y,x0:x,y0:y,r:26+2.3*Math.sqrt(n),rc}});
-  relax(st,4,90);st.sort((a,b)=>b.n-a.n).forEach(s=>{pins+=bub(`data-st="${s.u}" data-c="@${s.u}" data-u="${s.u}"`,s.x,s.y,s.r,s.rc,s.n);labs+=lbl('@'+s.u+'|'+s.u,s.x,s.y+s.r+13,s.u,12)})}
+  const st=Object.keys(g).map(k=>{const l=g[k].filter(i=>!i.w),n=g[k].length,rc={};g[k].forEach(i=>rc[i.r]=(rc[i.r]||0)+1);const x=X(l.reduce((a,i)=>a+i.ln,0)/l.length),y=Y(l.reduce((a,i)=>a+i.la,0)/l.length);return{u:k,n,x,y,x0:x,y0:y,r:27,rc}});
+  relax(st,18,200);st.forEach(s=>lead(s,'@'+s.u+'|'+s.u));st.sort((a,b)=>b.n-a.n).forEach(s=>{pins+=bub(`data-st="${s.u}" data-c="@${s.u}" data-u="${s.u}"`,s.x,s.y,s.r,s.rc,s.n);labs+=lbl('@'+s.u+'|'+s.u,s.x,s.y+s.r+13,s.u,12)})}
  else{const cg={},rd=[];C.items.forEach(i=>{if(i.u!=u)return;if(i.t=='r')rd.push(i);else(cg[i.c]=cg[i.c]||[]).push(i)});
-  const cs=Object.keys(cg).map(c=>{const l=cg[c].filter(i=>!i.w),L=l.length?l:cg[c],n=cg[c].length,rc={};cg[c].forEach(i=>rc[i.r]=(rc[i.r]||0)+1);const x=X(L.reduce((a,i)=>a+i.ln,0)/L.length),y=Y(L.reduce((a,i)=>a+i.la,0)/L.length);return{c,n,x,y,x0:x,y0:y,r:13+1.8*Math.sqrt(n),rc}});
-  relax(cs,6,34);
+  const cs=Object.keys(cg).map(c=>{const l=cg[c].filter(i=>!i.w),L=l.length?l:cg[c],n=cg[c].length,rc={};cg[c].forEach(i=>rc[i.r]=(rc[i.r]||0)+1);const x=X(L.reduce((a,i)=>a+i.ln,0)/L.length),y=Y(L.reduce((a,i)=>a+i.la,0)/L.length);return{c,n,x,y,x0:x,y0:y,r:17,rc}});
+  relax(cs,5,75);cs.forEach(s=>lead(s,s.c+'|'+u));
   rd.forEach(i=>{const x=X(i.ln),y=Y(i.la),col=C.COR[i.r],gc=dkc(col);pins+=`<g class="pin rod" data-rod="1" data-c="${esc(i.k)}" data-u="${u}" data-x="${f1(x)}" data-y="${f1(y)}" data-rr="0" style="cursor:pointer"><circle cx="${f1(x)}" cy="${f1(y)}" r="15" fill="transparent"/><circle cx="${f1(x)}" cy="${f1(y)}" r="10.5" fill="${col}" stroke="#fff" stroke-width="2.4"/><g transform="translate(${f1(x-6.6)},${f1(y-6.6)}) scale(.55)" fill="${gc}" stroke="${gc}">${GP}</g></g>`});
   cs.sort((a,b)=>b.n-a.n);const placed=[];cs.forEach(s=>{pins+=bub(`data-c="${esc(s.c)}" data-u="${u}"`,s.x,s.y,s.r,s.rc,s.n);placed.push([s.x-s.r,s.y-s.r,s.x+s.r,s.y+s.r])});
   const hit=b=>placed.some(q=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3]));
   cs.forEach(s=>{const w=s.c.length*6.3+4,fs=12;const opts=[[s.x+s.r+4,s.y+4,'start',[s.x+s.r+3,s.y-9,s.x+s.r+5+w,s.y+6]],[s.x-s.r-4,s.y+4,'end',[s.x-s.r-5-w,s.y-9,s.x-s.r-3,s.y+6]],[s.x,s.y-s.r-5,'middle',[s.x-w/2,s.y-s.r-17,s.x+w/2,s.y-s.r-3]],[s.x,s.y+s.r+14,'middle',[s.x-w/2,s.y+s.r+3,s.x+w/2,s.y+s.r+16]]];
    for(const o of opts){if(!hit(o[3])){placed.push(o[3]);labs+=lbl(s.c+'|'+u,o[0],o[1],s.c,fs,o[2]);break}}})}
- if(u!='ALL')sv=sv.replace(/<g><rect[^>]*width="58" height="22".*?<\/g>/g,'');return sv.replace('</svg>',pins+labs+'</svg>')}
+ if(u!='ALL')sv=sv.replace(/<g><rect[^>]*width="58" height="22".*?<\/g>/g,'');return sv.replace('</svg>',lines+pins+labs+'</svg>')}
 function setXT(x){XT=x;document.querySelectorAll('#xtb button').forEach(b=>b.classList.toggle('on',b.dataset.x==x));setF()}
 document.querySelectorAll('#xtb button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setXT(b.dataset.x)}));
 loadRD().catch(()=>{});
