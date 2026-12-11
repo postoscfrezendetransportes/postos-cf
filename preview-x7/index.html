@@ -121,7 +121,7 @@ function cities(){const o=svg.querySelector('#cz');if(o)o.remove();const zf=vb0[
   const t=document.createElementNS(ns,'text');t.textContent=nm;t.setAttribute('x',side>0?x+6*k:x-6*k);t.setAttribute('y',y+fs*.3);t.setAttribute('text-anchor',side>0?'start':'end');t.setAttribute('font-size',fs);t.setAttribute('font-weight','500');t.setAttribute('fill','#6f8593');t.setAttribute('style',`paint-order:stroke;stroke:#fff;stroke-width:${3*k}px;stroke-linejoin:round`);g.appendChild(t);
   if(++n>=cap)break}
  svg.appendChild(g)}
-function pinScale(){if(!svg)return;const zf=vb0[2]/vb[2],f=zf<=1.4?1:Math.max(.06,1.4/zf),P={};
+function pinScale(){if(!svg)return;const zf=vb0[2]/vb[2],f=zf<=1.4?1:Math.max(.06,Math.pow(1.4/zf,.68)),P={};
  svg.querySelectorAll('.pin').forEach(p=>{const x=+p.dataset.x,y=+p.dataset.y;P[p.dataset.c+'|'+p.dataset.u]=[x,y];const st=p.style;st.transformOrigin=x+'px '+y+'px';st.setProperty('--f',f)});
  svg.querySelectorAll('.rtm').forEach(p=>{const st=p.style,sc=f,mk=p.querySelector('.mk');st.transformOrigin=p.dataset.x+'px '+p.dataset.y+'px';st.transform='scale('+sc+')';if(mk)mk.setAttribute('transform','translate('+(-(((+p.dataset.rr||0)+(+p.dataset.rr?28:0))*.74*f/sc)).toFixed(1)+','+((((+p.dataset.rr||0)+(+p.dataset.rr?28:0))*.74*f/sc)).toFixed(1)+')')});
  svg.querySelectorAll('[data-lc]').forEach(e=>{if(e.tagName=='g'&&e.querySelector('circle'))return;const c=P[e.dataset.lc];if(!c)return;const st=e.style;st.transformOrigin=c[0]+'px '+c[1]+'px';st.transform=f==1?'':'scale('+f+')'})}
@@ -208,7 +208,7 @@ function pickView(){return 'ALL'}
 function fitRoute(pts){const P=VP.ALL;if(!P||!svg)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(p=>{const x=(p[0]-P.lon0)*P.ks,y=(P.lat1-p[1])*P.s;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
  svg.querySelectorAll('.rtm').forEach(m=>{const x=+m.dataset.x,y=+m.dataset.y;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
  const asp=vb0[2]/vb0[3],W=Wc||$('vw').clientWidth||800;let w=Math.max((x1-x0)*1.25,80),h=Math.max((y1-y0)*1.25,80),cx=(x0+x1)/2,cy=(y0+y1)/2;
- for(let k=0;k<4;k++){if(w/h<asp)w=h*asp;else h=w/asp;const zf=vb0[2]/w,ff=zf<=1.4?1:Math.max(.06,1.4/zf),u=w/W,top=95*ff+16*u,bot=30*ff+64*u,need=(y1-y0)+top+bot;if(h<need*1.04){h=need*1.04}else break}
+ for(let k=0;k<4;k++){if(w/h<asp)w=h*asp;else h=w/asp;const zf=vb0[2]/w,ff=zf<=1.4?1:Math.max(.06,Math.pow(1.4/zf,.68)),u=w/W,top=95*ff+16*u,bot=30*ff+64*u,need=(y1-y0)+top+bot;if(h<need*1.04){h=need*1.04}else break}
  if(w/h<asp)w=h*asp;else h=w/asp;const zf2=vb0[2]/w,f2=zf2<=1.4?1:Math.max(.3,Math.pow(1.4/zf2,.65)),u=w/W;cy=(y0-(95*f2+16*u)+y1+(30*f2+64*u))/2;
  vb=[cx-w/2,cy-h/2,w,h];clamp();commit()}
 function drawRoute(){if(!svg)return;svg.querySelectorAll('#rtg,#rtm,#rth').forEach(e=>e.remove());if(!RT)return;const P=VP.ALL;if(!P)return;
@@ -281,7 +281,7 @@ function injectX7(sv,u){const P=VP.ALL;if(!P)return sv;const X=lo=>(lo-P.lon0)*P
   const st=Object.keys(g).map(k=>{const l=g[k].filter(i=>!i.w),n=g[k].length,rc={};g[k].forEach(i=>rc[i.r]=(rc[i.r]||0)+1);const x=X(l.reduce((a,i)=>a+i.ln,0)/l.length),y=Y(l.reduce((a,i)=>a+i.la,0)/l.length);return{u:k,n,x,y,x0:x,y0:y,r:27,rc}});
   relax(st,18,200);st.forEach(s=>lead(s,'@'+s.u+'|'+s.u));st.sort((a,b)=>b.n-a.n).forEach(s=>{pins+=bub(`data-st="${s.u}" data-c="@${s.u}" data-u="${s.u}"`,s.x,s.y,s.r,s.rc,s.n);labs+=lbl('@'+s.u+'|'+s.u,s.x,s.y+s.r+13,s.u,12)})}
  else{const cg={},rd=[];C.items.forEach(i=>{if(i.u!=u)return;if(i.t=='r')rd.push(i);else(cg[i.c]=cg[i.c]||[]).push(i)});
-  const zf=vb0[2]/stW(u),F=zf<=1.4?1:Math.max(.06,1.4/zf);
+  const zf=vb0[2]/stW(u),F=zf<=1.4?1:Math.max(.06,Math.pow(1.4/zf,.68));
   const cs=Object.keys(cg).map(c=>{const l=cg[c].filter(i=>!i.w),L=l.length?l:cg[c],n=cg[c].length,rc={};cg[c].forEach(i=>rc[i.r]=(rc[i.r]||0)+1);const x=X(L.reduce((a,i)=>a+i.ln,0)/L.length),y=Y(L.reduce((a,i)=>a+i.la,0)/L.length);return{c,n,x,y,x0:x,y0:y,r:15,rl:15*F,rc}});
   if(RT)cs.forEach(s=>{if((nz(s.c)==nz(RT.o.n)&&u==RT.o.u)||(nz(s.c)==nz(RT.d.n)&&u==RT.d.u)){s.rl=15*F*2.3}});
   relax(cs,3,15*F*3.2);cs.forEach(s=>lead(s,s.c+'|'+u));
@@ -296,7 +296,7 @@ document.querySelectorAll('#xtb button').forEach(b=>b.addEventListener('click',e
 function boxW(l){const P=VP.ALL;l=l.filter(i=>!i.w).length?l.filter(i=>!i.w):l;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;l.forEach(i=>{const x=(i.ln-P.lon0)*P.ks,y=(P.lat1-i.la)*P.s;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});const asp=vb0[2]/vb0[3],w=Math.min(Math.max((x1-x0)*1.3,(y1-y0)*1.3*asp,vb0[2]/8),vb0[2]);return{w,cx:(x0+x1)/2,cy:(y0+y1)/2,asp}}
 function frameItems(l){const b=boxW(l);vb=[b.cx-b.w/2,b.cy-b.w/b.asp/2,b.w,b.w/b.asp];clamp();commit()}
 const XMAX=250;let XSIG='';
-function xBuild(l){const P=VP.ALL,X=lo=>(lo-P.lon0)*P.ks,Y=la=>(P.lat1-la)*P.s,f1=n=>n.toFixed(1);const zf=vb0[2]/boxW(l).w,F=zf<=1.4?1:Math.max(.06,1.4/zf);let pins='',labs='',lines='';
+function xBuild(l){const P=VP.ALL,X=lo=>(lo-P.lon0)*P.ks,Y=la=>(P.lat1-la)*P.s,f1=n=>n.toFixed(1);const zf=vb0[2]/boxW(l).w,F=zf<=1.4?1:Math.max(.06,Math.pow(1.4/zf,.68));let pins='',labs='',lines='';
  const lead=(p,key)=>{if(Math.hypot(p.x-p.x0,p.y-p.y0)>p.rl*1.25)lines+=`<g data-lc="${esc(key)}" pointer-events="none"><line x1="${f1(p.x0)}" y1="${f1(p.y0)}" x2="${f1(p.x)}" y2="${f1(p.y)}" stroke="#053c62" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><circle cx="${f1(p.x0)}" cy="${f1(p.y0)}" r="3.4" fill="#053c62" stroke="#fff" stroke-width="1.8"/></g>`};
  const lbl=(key,x,y,t,anc)=>`<text data-lc="${esc(key)}" x="${f1(x)}" y="${f1(y)}" text-anchor="${anc}" font-size="12" font-weight="700" fill="#16323f" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round" pointer-events="none">${esc(t)}</text>`;
  const cg={},rd=[];l.forEach(i=>{if(i.t=='r')rd.push(i);else{const k=i.c+'|'+i.u;(cg[k]=cg[k]||[]).push(i)}});
