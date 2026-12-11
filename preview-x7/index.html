@@ -287,7 +287,7 @@ function injectX7(sv,u){const P=VP.ALL;if(!P)return sv;const X=lo=>(lo-P.lon0)*P
   const hit=b=>placed.some(q=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3]));
   cs.forEach(s=>{const w=s.c.length*6.3+4,fs=12;const opts=[[s.x+s.r+4,s.y+4,'start',[s.x+s.r+3,s.y-9,s.x+s.r+5+w,s.y+6]],[s.x-s.r-4,s.y+4,'end',[s.x-s.r-5-w,s.y-9,s.x-s.r-3,s.y+6]],[s.x,s.y-s.r-5,'middle',[s.x-w/2,s.y-s.r-17,s.x+w/2,s.y-s.r-3]],[s.x,s.y+s.r+14,'middle',[s.x-w/2,s.y+s.r+3,s.x+w/2,s.y+s.r+16]]];
    for(const o of opts){if(!hit(o[3])){placed.push(o[3]);labs+=lbl(s.c+'|'+u,o[0],o[1],s.c,fs,o[2]);break}}})}
- if(u!='ALL')sv=sv.replace(/<g><rect[^>]*width="58" height="22".*?<\/g>/g,'');return sv.replace('</svg>',lines+pins+labs+'</svg>')}
+ if(u!='ALL')sv=sv.replace(/<g><rect[^>]*width="58" height="22".*?<\/g>/g,'');else{sv=sv.replace(/<path [^>]*stroke="#c3d1d8"[^>]*\/>/g,'').replace(/<path [^>]*stroke="#5a6f7b"[^>]*\/>/g,'').replace(/<g><rect[^>]*width="58" height="22".*?<\/g>/g,'').replace(/<circle [^>]*stroke="#6b8290"[^>]*\/><text [^>]*font-style="italic"[^>]*>.*?<\/text>/g,'').replace(/stroke="#7fa3b5" stroke-width="1.6"/g,'stroke="#4a7a94" stroke-width="2.8" stroke-linejoin="round"')}return sv.replace('</svg>',lines+pins+labs+'</svg>')}
 function setXT(x){XT=x;document.querySelectorAll('#xtb button').forEach(b=>b.classList.toggle('on',b.dataset.x==x));setF()}
 document.querySelectorAll('#xtb button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setXT(b.dataset.x)}));
 loadRD().catch(()=>{});
